@@ -1,0 +1,91 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sangeet}
+      MYSQL_USER: ${MYSQL_USERNAME:-sangeet}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.server}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.server}
+    volumes:
+      - sangeet_db:/var/lib/mysql
+    networks:
+      - home-proxy
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sangeet}
+      MYSQL_USERNAME: ${MYSQL_USERNAME:-sangeet}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_SSL: "false"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.server}
+      COOKIE_SECURE: "true"
+      COOKIE_SAMESITE: None
+      CORS_ALLOWED_ORIGINS: "${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN},https://localhost,app://sangeet"
+      SWAGGER_ENABLED: "false"
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:?Set MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:?Set MAIL_PASSWORD}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM}
+    expose:
+      - "8080"
+    networks:
+      - home-proxy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile.frontend
+      args:
+        VITE_API_URL: ""
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - home-proxy
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN, e.g. sangeet.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    expose:
+      - "80"
+    networks:
+      - home-proxy
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - caddy
+    networks:
+      - home-proxy
+
+volumes:
+  sangeet_db:
+
+networks:
+  home-proxy:
+    name: home-proxy

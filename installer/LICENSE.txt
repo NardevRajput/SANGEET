@@ -1,0 +1,33 @@
+SANGEET END USER LICENSE AGREEMENT
+
+Last updated: 20 November 2026
+
+1. LICENSE
+This installer grants you a limited, non-exclusive, non-transferable license to install and use SANGEET for personal use, subject to this agreement.
+
+2. INTERNET AND THIRD-PARTY SERVICES
+SANGEET requires an internet connection and communicates with the SANGEET server and third-party music metadata/streaming providers. Availability, catalogues, stream URLs and service terms are controlled by those providers and may change without notice.
+
+3. MUSIC RIGHTS
+SANGEET is a music discovery and playback client. You must use the application only for content you are legally permitted to access. You must not download, redistribute, record, rebroadcast or commercially exploit music unless the relevant rights holder and provider expressly permit it. SANGEET does not grant ownership or rights in third-party music.
+
+4. PRIVACY AND ACCOUNT SECURITY
+Account information is processed by the SANGEET server to provide sign-in, profile and library features. Keep your password confidential. Do not use another person's account without permission. Consult the privacy notice published by the operator before creating an account.
+
+5. ACCEPTABLE USE
+You may not reverse engineer the application except where applicable law permits, interfere with the service, bypass security controls, abuse provider APIs, or use the application for unlawful purposes.
+
+6. DISCLAIMER
+The application and third-party services are provided "as is" and "as available", to the maximum extent permitted by law. No guarantee is made that every song, stream, feature or service will always be available.
+
+7. LIMITATION OF LIABILITY
+To the maximum extent permitted by applicable law, the operator is not liable for indirect, incidental, special or consequential damages arising from use of the application. Nothing in this agreement excludes liability that cannot legally be excluded.
+
+8. UPDATES AND UNINSTALLATION
+The application may require updates to remain compatible with the server and third-party services. You may uninstall it using Windows Settings > Apps.
+
+9. ACCEPTANCE
+By selecting the acceptance checkbox and continuing with installation, you confirm that you have read and agree to this agreement. If you do not agree, cancel the installation.
+
+Operator: SANGEET project owner
+Contact: Provide your published support email before distributing this installer.

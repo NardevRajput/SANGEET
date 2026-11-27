@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SANGEET</string>
+    <string name="title_activity_main">SANGEET</string>
+    <string name="package_name">com.nardev.sangeet</string>
+    <string name="custom_url_scheme">com.nardev.sangeet</string>
+</resources>

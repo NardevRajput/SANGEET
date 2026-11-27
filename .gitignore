@@ -1,0 +1,52 @@
+node_modules/
+dist/
+release/
+.env
+.env.*
+!.env.example
+!.env.production.example
+target/
+*.log
+.idea/
+.vscode/
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/google-services.json
+*.jks
+*.keystore
+server/.env.server
+
+# Java / Maven
+backend/target/
+*.log
+
+# Android / Gradle
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+captures/
+
+# Electron build output
+release/
+dist/
+
+# Local backups
+*.windows-backup
+*.backup.*
+
+# IDE and OS files
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing keys and credentials
+*.jks
+*.keystore
+google-services.json
+
+!/build/
+!/build/installer.nsh
+
+!server/.env.server.example

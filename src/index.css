@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html,body,#root{height:100%}
+body{background:#090B0B;color:#fff;font-family:Inter,system-ui,sans-serif}
+.noscroll::-webkit-scrollbar{display:none}.noscroll{scrollbar-width:none}
+input[type=range]{accent-color:#FFBF8B;cursor:pointer}
+:focus-visible{outline:2px solid #FFBF8B;outline-offset:2px}

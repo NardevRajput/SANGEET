@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:sangeet_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: always
+
+JWT_SECRET: test-only-secret-key-for-sangeet-automated-tests-2026
+
+sangeet:
+  mail:
+    from: test@sangeet.local

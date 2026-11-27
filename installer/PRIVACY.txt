@@ -1,0 +1,26 @@
+SANGEET PRIVACY NOTICE
+
+Last updated: 20 November 2026
+
+SANGEET is operated by the project owner. The server operator is responsible for the deployed service, its database, backups and email configuration.
+
+INFORMATION PROCESSED
+When you create an account, SANGEET processes your email address, display name and password hash. The password itself is not stored in plaintext. Email verification and password-reset codes are stored as hashes and expire after 10 minutes. If you use library/profile features, the service may store profile image data, favorites, playlists and recently played tracks.
+
+PURPOSE
+This information is used to authenticate your account, protect account recovery, display your profile, synchronize your music library and operate the application.
+
+COOKIES
+The service uses a secure, HttpOnly authentication cookie to keep you signed in. The cookie is not accessible to application JavaScript. You can sign out to clear the session cookie.
+
+THIRD-PARTY SERVICES
+Music metadata, artwork and audio streams may be requested from third-party music providers. Those providers may receive ordinary network request information such as your IP address and requested resource. Their own privacy policies and terms apply.
+
+RETENTION AND CONTROL
+Account and library records remain on the server until deleted by the service operator or as required by applicable law. The project currently does not provide a self-service account deletion screen. Contact the service operator for account or data requests.
+
+SECURITY
+The server uses BCrypt password/OTP hashing, JWT-based sessions and HTTPS in production. No internet-connected service can guarantee absolute security. The server operator must protect environment files, SMTP credentials, database backups and signing keys.
+
+CONTACT
+Before public release, the operator must publish a working support/privacy contact address and update this notice with that address.

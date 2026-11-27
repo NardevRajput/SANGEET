@@ -1,0 +1,11 @@
+node_modules
+dist
+release
+.git
+.idea
+.vscode
+android
+backend
+.env
+.env.*
+*.log
