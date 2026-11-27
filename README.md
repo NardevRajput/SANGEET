@@ -1,59 +1,161 @@
 # SANGEET
 
-SANGEET is a React + Vite music application with a Spring Boot 3 / Java 21 API, MySQL 8 database and Capacitor Android wrapper. The existing UI, player queue, shuffle/repeat, search, library, profile and music provider integrations are retained. Music discovery and album artwork are served through the configured SANGEET music providers; the frontend no longer calls the iTunes Search API.
+SANGEET is a modern music streaming application built with React, Vite, Spring Boot 3, Java 21 and MySQL 8. It supports Android and Windows, with music discovery, search, albums, playlists, library, profiles and a global audio player.
 
-## Project layout
+[![GitHub Release](https://img.shields.io/github/v/release/NardevRajput/SANGEET)](https://github.com/NardevRajput/SANGEET/releases)
 
-- `src/` — React application and audio player
-- `backend/` — Spring Boot API, JWT cookie authentication, Flyway migrations, Audius and JioSaavn providers
-- `android/` — Capacitor Android project
-- `electron/` — Windows desktop shell
-- `server/` — home-server Docker/Caddy/Cloudflare Tunnel deployment
+## Download
 
-## Local development
+| Platform | Download |
+|---|---|
+| Android | [Download APK](https://github.com/NardevRajput/SANGEET/releases/latest/download/SANGEET-release.apk) |
+| Windows | [Download Installer](https://github.com/NardevRajput/SANGEET/releases/latest/download/SANGEET.Setup.1.0.0.exe) |
 
-1. Install Node.js 22 LTS, Java 21, Maven 3.9+, and MySQL 8 (or Docker).
-2. Copy `.env.example` to `.env`; configure the database values and a random `JWT_SECRET` of at least 32 characters.
-3. Configure SMTP (`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`) to enable registration verification and password-reset OTP emails.
-4. Start database and backend: `docker compose up --build`.
-5. In the project root run `npm install`, then `npm run dev`.
+[View All Releases](https://github.com/NardevRajput/SANGEET/releases)
 
-The frontend is served at `http://localhost:5173`; the backend listens on port 8080. The Vite development server proxies `/api` to the local backend.
+## Features
 
-## Email OTP flows
+- Music discovery and streaming
+- Search, albums and playlists
+- Global audio player with queue
+- Shuffle and repeat playback
+- Personal library and favorites
+- User profiles and authentication
+- Email OTP registration and password recovery
+- Android and Windows applications
 
-- Signup: `/api/auth/register/request-otp` then `/api/auth/register/verify-otp`. A new account is created only after the six-digit email code is validated.
-- Password recovery: `/api/auth/password/forgot` then `/api/auth/password/reset`.
-- Codes expire after 10 minutes, are stored as BCrypt hashes, allow at most five attempts and have a 60-second resend cooldown. Password resets invalidate all previously issued sessions.
-- Existing accounts remain usable; new signup must pass email verification.
-- Configure a real SMTP provider before production. Gmail requires an App Password.
+## Tech Stack
 
-## Android build
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Backend:** Java 21, Spring Boot 3, Spring Security
+- **Database:** MySQL 8, Spring Data JPA, Flyway
+- **Authentication:** JWT, BCrypt
+- **Music Providers:** Audius, JioSaavn
+- **Mobile:** Capacitor
+- **Desktop:** Electron
+- **Deployment:** Docker, Caddy, Cloudflare Tunnel
 
-1. Set `.env.production` to `VITE_API_URL=https://YOUR-PUBLIC-HOST`.
-2. Run `npm install`.
-3. Run `npm run build:android`.
-4. Generate a release keystore once with `keytool -genkeypair -v -keystore sangeet-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias sangeet`. Keep it outside Git. Set `SANGEET_KEYSTORE_FILE`, `SANGEET_KEYSTORE_PASSWORD`, `SANGEET_KEY_ALIAS` and `SANGEET_KEY_PASSWORD`, then run `cd android; .\\gradlew.bat assembleRelease`. The signed APK is at `android/app/build/outputs/apk/release/app-release.apk`. For Play Store, use Android Studio > Build > Generate Signed Bundle / APK and choose AAB.
-5. The Android app uses HTTPS for its local WebView origin and requires a public HTTPS backend URL.
+## Project Structure
 
-`MainActivity` handles the Android hardware Back action using WebView navigation history. The player publishes Media Session metadata and play/pause/previous/next actions when supported by the Android System WebView.
+```text
+SANGEET/
+├── src/          # React frontend
+├── backend/      # Spring Boot API
+├── android/      # Capacitor Android project
+├── electron/     # Windows desktop application
+├── server/       # Home server deployment
+└── README.md
+```
 
-## Windows desktop installer
+## Local Development
 
-1. Set `.env.production` to the same public HTTPS API origin.
-2. Run `npm install`.
-3. Run `npm run build:desktop`.
-4. Find the NSIS installer in `release/`.
+### Requirements
 
-The installer has a license-acceptance page, allows the user to choose the installation directory, and creates Start Menu/Desktop shortcuts. A code-signing certificate is not included; Windows may show an unknown-publisher SmartScreen warning until the installer is signed.
+- Node.js 22 LTS
+- Java 21
+- Maven 3.9+
+- MySQL 8 or Docker
 
-## Home server
+### Setup
 
-See [`server/README.md`](server/README.md). It deploys the web app, API and database behind Caddy and a Cloudflare Tunnel. The web frontend and API share one HTTPS origin. The same PC can host additional project stacks by adding reverse-proxy routes and separate Docker Compose services.
+1. Copy `.env.example` to `.env`.
+2. Configure database credentials and a random `JWT_SECRET` of at least 32 characters.
+3. Configure SMTP variables to enable email OTP:
+   `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`.
+4. Start the database and backend:
 
-## Security reminders
+```bash
+docker compose up --build
+```
 
-- Never commit `.env`, `.env.server`, SMTP credentials, JWT secrets, Android signing keys or `local.properties`.
-- Use HTTPS for production, unique long random secrets, database backups and a UPS.
-- Keep MySQL private; only expose the public web endpoint through the reverse proxy/tunnel.
-- Do not assume third-party music streams are permanent or licensed for redistribution. Follow the music provider and rights-holder terms.
+5. Install frontend dependencies and start Vite:
+
+```bash
+npm install
+npm run dev
+```
+
+Frontend: `http://localhost:5173`  
+Backend: `http://localhost:8080`
+
+The Vite development server proxies `/api` requests to the local backend.
+
+## Email OTP Authentication
+
+- Registration: `/api/auth/register/request-otp` and `/api/auth/register/verify-otp`
+- Password recovery: `/api/auth/password/forgot` and `/api/auth/password/reset`
+- OTP codes expire after 10 minutes.
+- Codes are stored as BCrypt hashes.
+- Maximum five verification attempts and a 60-second resend cooldown.
+- Password resets invalidate previously issued sessions.
+
+Configure a real SMTP provider before production deployment.
+
+## Android Build
+
+1. Configure `.env.production` with your public HTTPS API URL:
+
+```env
+VITE_API_URL=https://YOUR-PUBLIC-HOST
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Build the Android application:
+
+```bash
+npm run build:android
+```
+
+4. Configure your Android release keystore using the required environment variables:
+   `SANGEET_KEYSTORE_FILE`, `SANGEET_KEYSTORE_PASSWORD`, `SANGEET_KEY_ALIAS` and `SANGEET_KEY_PASSWORD`.
+
+Keep your keystore and passwords outside Git.
+
+The signed APK is generated under:
+
+`android/app/build/outputs/apk/release/`
+
+## Windows Build
+
+1. Configure `.env.production` with your public HTTPS API URL.
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Build the desktop application:
+
+```bash
+npm run build:desktop
+```
+
+The Windows NSIS installer is generated in `release/`.
+
+The installer is not code-signed, so Windows SmartScreen may display an unknown-publisher warning.
+
+## Home Server Deployment
+
+See [server/README.md](server/README.md) for Docker, Caddy and Cloudflare Tunnel deployment instructions.
+
+## Security
+
+- Never commit `.env`, `.env.server`, SMTP credentials or JWT secrets.
+- Never upload Android signing keys or `local.properties`.
+- Use HTTPS and strong secrets in production.
+- Keep MySQL private and configure regular database backups.
+- Follow music provider and rights-holder terms when using third-party music streams.
+
+## Releases
+
+Official Android and Windows builds are available on the [GitHub Releases](https://github.com/NardevRajput/SANGEET/releases) page.
+
+## Author
+
+__Nardev Rajput__ 
+[GitHub](https://github.com/NardevRajput)
